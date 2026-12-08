@@ -340,21 +340,33 @@
             if (s.to && today() > s.to) return false;
             return true;
         }
+        var API = "https://updatedistylistbeauty-marketplace-production.up.railway.app/api";
+        var adReady = [], adIdx = 0, shownCount = 0;
+
+        function pick() {
+            shownCount++;
+            /* every third slide is a live ad from the admin page, if there is one */
+            if (adReady.length && shownCount % 3 === 0) return adReady[adIdx++ % adReady.length];
+            return ready[idx++ % ready.length];
+        }
         function show() {
-            var s = ready[idx % ready.length];
+            var s = pick();
             var next = layers[1 - front], prev = layers[front];
             next.style.backgroundImage = 'url("' + s.src + '")';
             next.style.backgroundPosition = s.position || "center";
             next.classList.add("on");
             prev.classList.remove("on");
             front = 1 - front;
-            idx++;
             if (tag) {
                 if (s.sponsor) {
                     tag.textContent = "Sponsored \u00b7 " + s.sponsor;
-                    if (s.link) { tag.href = s.link; tag.rel = "sponsored noopener"; tag.target = "_blank"; } else { tag.removeAttribute("href"); }
+                    var href = s.adId && s.clickable ? API + "/ads/" + s.adId + "/click?placement=landing" : s.link;
+                    if (href) { tag.href = href; tag.rel = "sponsored noopener"; tag.target = "_blank"; } else { tag.removeAttribute("href"); }
                     tag.hidden = false;
                 } else { tag.hidden = true; }
+            }
+            if (s.adId) {
+                try { fetch(API + "/ads/" + s.adId + "/view", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placement: "landing" }) }); } catch (e) {}
             }
         }
         function start() {
@@ -373,9 +385,22 @@
             img.onerror = function () { load(list, i + 1); };
             img.src = list[i].src;
         }
+        function loadAds() {
+            fetch(API + "/ads/active?placement=landing")
+                .then(function (r) { return r.ok ? r.json() : { ads: [] }; })
+                .then(function (d) {
+                    (d.ads || []).forEach(function (a) {
+                        var img = new Image();
+                        img.onload = function () { adReady.push({ src: a.image_url, sponsor: a.advertiser, adId: a.id, clickable: a.clickable }); };
+                        img.src = a.image_url;
+                    });
+                })
+                .catch(function () {});
+        }
         function go(cfg) {
             seconds = cfg.seconds || 7;
             load((cfg.slides || []).filter(live), 0);
+            loadAds();
         }
         fetch("backgrounds.json", { cache: "no-cache" })
             .then(function (r) { return r.ok ? r.json() : FALLBACK; })
