@@ -3,9 +3,17 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>iStylist</title>
+    <title>iStylist | Book Beauty, Lifestyle &amp; Event Services</title>
+    <meta name="description" content="Book trusted beauty, lifestyle and event professionals in minutes: barbers, makeup artists, nail techs, DJs, photographers and content creators. Your payment is held safely until the service is done."/>
+    <meta name="theme-color" content="#05060a"/>
 
-    <!-- Favicon moved to Head -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="iStylist"/>
+    <meta property="og:title" content="iStylist | Book Beauty, Lifestyle &amp; Event Services"/>
+    <meta property="og:description" content="Book trusted beauty, lifestyle and event professionals in minutes. Payment is held safely until your service is done."/>
+    <meta property="og:image" content="https://istylist.online/assets/icon-logo.png"/>
+    <meta name="twitter:card" content="summary"/>
+
     <link rel="icon" type="image/png" href="assets/favicon.png" />
 
     <style>
@@ -13,355 +21,288 @@
             --pink:#ff4fd8;
             --cyan:#00e5ff;
             --dark:#05060a;
-            --white:#ffffff;
+            --muted:rgba(255,255,255,0.74);
+            --glass:rgba(255,255,255,0.06);
+            --line:rgba(255,255,255,0.14);
         }
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial,sans-serif;
-        }
+        *{ margin:0; padding:0; box-sizing:border-box; }
 
-        html{
-            scroll-behavior:smooth;
-        }
+        html{ scroll-behavior:smooth; }
 
         body{
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background:var(--dark);
-            color:white;
+            color:#fff;
+            line-height:1.6;
             overflow-x:hidden;
         }
 
-        /* FIXED CITY BACKGROUND */
-        .city{
-            position:fixed;
-            inset:0;
-            z-index:0;
-            overflow:hidden;
-            background: linear-gradient(to top,#05060a,#070a14 60%,#0b0f1a);
-        }
+        a{ color:inherit; }
 
-        .city::before{
-            content:"";
-            position:absolute;
-            inset:0;
-            background-size:cover;
-            background-position:center center;
-            opacity:0.42;
-            filter:brightness(0.55) contrast(1.2);
-            animation: moveCity 20s ease-in-out infinite, fadeBackground 18s infinite;
-        }
+        :focus-visible{ outline:3px solid var(--cyan); outline-offset:3px; border-radius:6px; }
 
-        @keyframes fadeBackground{
-            0%,25%{ background-image: url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=80"); }
-            26%,50%{ background-image: url("https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=2000&q=80"); }
-            51%,75%{ background-image: url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2000&q=80"); }
-            76%,100%{ background-image: url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=80"); }
+        /* Background: light, self-hosted (no photo downloads) */
+        .bg{
+            position:fixed; inset:0; z-index:0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,79,216,0.22), transparent 42%),
+                radial-gradient(circle at 85% 75%, rgba(0,229,255,0.16), transparent 45%),
+                linear-gradient(to top,#05060a,#0a0e1a);
         }
-
-        .city::after{
-            content:"";
-            position:absolute;
-            inset:0;
-            background: radial-gradient(circle at 20% 30%,rgba(255,79,216,0.18),transparent 40%), radial-gradient(circle at 80% 70%,rgba(0,229,255,0.14),transparent 45%);
-        }
-
-        @keyframes moveCity{
-            0%, 100%{ transform:scale(1.05) translateY(0); }
-            50%{ transform:scale(1.1) translateY(-10px); }
-        }
-
-        /* FLOATING ORBS */
-        .orb{
-            position:fixed;
-            border-radius:50%;
-            filter:blur(80px);
-            z-index:1;
-            opacity:0.25;
-            animation:floatOrb 14s ease-in-out infinite;
-        }
-
+        .orb{ position:fixed; border-radius:50%; filter:blur(80px); z-index:0; opacity:0.22; animation:floatOrb 14s ease-in-out infinite; }
         .orb1{ width:300px; height:300px; background:var(--pink); top:-100px; left:-100px; }
         .orb2{ width:260px; height:260px; background:var(--cyan); bottom:-80px; right:-80px; animation-delay:3s; }
+        @keyframes floatOrb{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-40px); } }
 
-        @keyframes floatOrb{
-            0%,100%{ transform:translateY(0px); }
-            50%{ transform:translateY(-40px); }
+        .content{ position:relative; z-index:1; }
+
+        .wrap{ width:100%; max-width:1040px; margin:0 auto; padding:0 20px; }
+
+        /* Top bar */
+        .topbar{ position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); background:rgba(5,6,10,0.72); border-bottom:1px solid var(--line); }
+        .topbar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px; }
+        .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:20px; color:var(--pink); }
+        .brand img{ height:34px; width:auto; }
+        .topnav{ display:flex; align-items:center; gap:18px; font-size:14px; }
+        .topnav a{ text-decoration:none; color:var(--muted); }
+        .topnav a:hover{ color:#fff; }
+        .topnav .btn{ color:#000; padding:9px 18px; }
+
+        .btn{ display:inline-block; padding:14px 26px; border-radius:40px; font-weight:700; text-decoration:none; transition:transform .25s, box-shadow .25s; border:1px solid transparent; }
+        .btn:hover{ transform:translateY(-2px); }
+        .primary{ background:linear-gradient(90deg,var(--pink),var(--cyan)); color:#000; box-shadow:0 8px 30px rgba(255,79,216,0.25); }
+        .secondary{ background:var(--glass); border-color:var(--line); color:#fff; backdrop-filter:blur(12px); }
+
+        /* Hero */
+        .hero{ min-height:88vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:56px 20px 40px; }
+        .brand-icon{ width:104px; height:auto; margin-bottom:14px; filter:drop-shadow(0 0 20px rgba(255,79,216,0.45)); animation:floatLogo 4s ease-in-out infinite; }
+        @keyframes floatLogo{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-9px); } }
+        h1{ font-size:clamp(34px,6vw,60px); line-height:1.12; max-width:820px; }
+        h1 span{ background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .tagline{ margin-top:16px; color:var(--muted); max-width:620px; font-size:clamp(16px,2.2vw,19px); }
+        .buttons{ margin-top:28px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+        .soon{ margin-top:16px; font-size:13px; color:var(--muted); }
+        .soon strong{ color:#fff; }
+
+        /* Sections */
+        section{ padding:64px 0; }
+        h2{ font-size:clamp(26px,4vw,38px); line-height:1.2; margin-bottom:12px; text-align:center; }
+        .lead{ text-align:center; color:var(--muted); max-width:640px; margin:0 auto 32px; }
+
+        .grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+        .card{ padding:22px; border-radius:20px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(12px); }
+        .card h3{ font-size:18px; margin-bottom:6px; }
+        .card p{ color:var(--muted); font-size:15px; }
+        .emoji{ font-size:28px; display:block; margin-bottom:8px; }
+
+        .steps{ counter-reset:step; }
+        .steps .card{ position:relative; padding-top:54px; }
+        .steps .card::before{
+            counter-increment:step; content:counter(step);
+            position:absolute; top:16px; left:22px; width:30px; height:30px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; font-weight:800; color:#000;
+            background:linear-gradient(90deg,var(--pink),var(--cyan));
         }
 
-        /* CONTENT */
-        .content{ position:relative; z-index:10; }
+        .provider-box{ padding:34px 24px; border-radius:24px; border:1px solid var(--line); text-align:center;
+            background:linear-gradient(135deg,rgba(255,79,216,0.14),rgba(0,229,255,0.1)); }
+        .provider-box p{ color:var(--muted); max-width:620px; margin:0 auto 22px; }
 
-        .nav{ position:fixed; top:20px; left:30px; z-index:20; }
-        .nav-logo{ height:42px; }
+        .pay{ text-align:center; color:var(--muted); font-size:15px; }
+        .pay b{ color:#fff; }
 
-        /* HERO SECTION */
-.hero{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
+        /* FAQ */
+        .faq{ max-width:760px; margin:0 auto; }
+        details{ margin-top:12px; border-radius:16px; background:var(--glass); border:1px solid var(--line); }
+        summary{ cursor:pointer; padding:16px 20px; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+        summary::-webkit-details-marker{ display:none; }
+        summary::after{ content:"+"; color:var(--cyan); font-size:20px; line-height:1; }
+        details[open] summary::after{ content:"\2212"; }
+        details p{ padding:0 20px 18px; color:var(--muted); }
 
-    /* FIXED */
-    position:relative;
-}
+        .footer{ border-top:1px solid var(--line); padding:32px 0 40px; text-align:center; font-size:14px; color:var(--muted); }
+        .footer nav{ display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:center; margin-bottom:12px; }
+        .footer a{ text-decoration:none; }
+        .footer a:hover{ color:#fff; text-decoration:underline; }
 
-        .brand-icon{
-            width:110px; height:110px; object-fit:contain;
-            animation: floatLogo 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px rgba(255,79,216,0.45));
-            margin-bottom: 18px;
+        /* Gentle reveal: only when JavaScript is running, so content is never hidden without it */
+        .js .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease-out, transform .8s ease-out; }
+        .js .reveal.show{ opacity:1; transform:none; }
+
+        @media (max-width:640px){
+            .topnav a:not(.btn){ display:none; }
+            .btn{ width:100%; text-align:center; }
+            .topnav .btn{ width:auto; }
+            .buttons{ width:100%; flex-direction:column; align-items:center; }
+            .buttons .btn{ max-width:340px; }
+            section{ padding:48px 0; }
         }
 
-        @keyframes floatLogo{
-            0%,100%{ transform: translateY(0px) scale(1); }
-            50%{ transform: translateY(-10px) scale(1.03); }
-        }
-
-        .logo{
-            display:flex; align-items:center; justify-content:center;
-            font-size:80px; font-weight:bold; position:relative;
-        }
-
-        .logo-i{ color:var(--pink); position:relative; animation:pulseGlow 2s ease-in-out infinite; }
-        .logo-text{ color:var(--pink); }
-
-        @keyframes pulseGlow{
-            0%,100%{ text-shadow: 0 0 10px rgba(255,79,216,0.7); }
-            50%{ text-shadow: 0 0 30px rgba(255,79,216,1); }
-        }
-
-        .spark-container{ position:absolute; top:-15px; left:10px; width:40px; height:40px; pointer-events:none; }
-        .spark{ position:absolute; width:5px; height:5px; border-radius:50%; animation:sparkMove 2s linear forwards; }
-
-        @keyframes sparkMove{
-            0%{ transform: translate(0,0) scale(1); opacity:1; }
-            100%{ transform: translate(var(--x),-60px) scale(0); opacity:0; }
-        }
-
-        .tagline{ margin-top:15px; opacity:0.92; max-width:550px; line-height:1.7; font-size:18px; }
-
-        .buttons{ margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
-        .btn{ padding:14px 26px; border-radius:40px; border:none; cursor:pointer; font-weight:bold; transition:0.35s; text-decoration:none; }
-        .primary{ background: linear-gradient(90deg, var(--pink), var(--cyan)); color:black; }
-        .secondary{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); color:white; backdrop-filter:blur(12px); }
-
-        .scroll{ position:absolute; bottom:30px; font-size:12px; opacity:0.6; animation:bounce 2s infinite; }
-
-        @keyframes bounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(8px); } }
-
-        /* SCROLL */
-
-.scroll{
-  position:absolute;
-  bottom:30px;
-  font-size:12px;
-  opacity:0.6;
-  animation:bounce 2s infinite;
-}
-
-@keyframes bounce{
-  0%,100%{
-    transform:translateY(0);
-  }
-
-  50%{
-    transform:translateY(8px);
-  }
-}
-
-        /* SECTIONS - Fixed Visibility */
-        section{
-            min-height:100vh;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            text-align:center;
-            padding:80px 20px;
-            opacity: 0; /* Starts hidden */
-            transform:translateY(60px);
-            transition: all 1s ease-out;
-        }
-
-        section.show{
-            opacity:1;
-            transform:translateY(0);
-        }
-
-        h2{ font-size:42px; margin-bottom:20px; }
-        .card, .faq-item{ margin-top:20px; padding:22px 30px; border-radius:20px; background:rgba(255,255,255,0.06); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.12); }
-        .partner-logo{ height:40px; margin:10px; background:white; padding:10px; border-radius:10px; }
-
-        .faq{ max-width:750px; width:100%; text-align:left; }
-        .faq-item p { display: none; margin-top: 10px; opacity: 0.8; }
-        .faq-item.active p { display: block; }
-
-        .footer{ text-align:center; padding:30px; font-size:12px; opacity:0.6; }
-
-        @media(max-width:768px){
-            .logo{ font-size:56px; }
-            .buttons{ flex-direction:column; width:100%; align-items:center; }
-            .btn{ width:90%; }
+        @media (prefers-reduced-motion:reduce){
+            *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+            .js .reveal{ opacity:1; transform:none; }
         }
     </style>
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
 
-<div class="city"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-
-
+<div class="bg" aria-hidden="true"></div>
+<div class="orb orb1" aria-hidden="true"></div>
+<div class="orb orb2" aria-hidden="true"></div>
 
 <div class="content">
 
-    <!-- HERO SECTION -->
-    <header class="hero">
-        <img src="assets/icon-logo.png" class="brand-icon" alt="iStylist Brand Icon" />
-        <div class="logo">
-            <span class="logo-i">i<div class="spark-container"></div></span>
-            <span class="logo-text">Stylist</span>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#top"><img src="assets/icon-logo.png" alt="" width="34" height="34"/> iStylist</a>
+            <nav class="topnav" aria-label="Main">
+                <a href="#how">How it works</a>
+                <a href="#providers">For providers</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://app.istylist.online/login" class="btn primary">Sign in</a>
+            </nav>
         </div>
-        <p class="tagline">The Global Marketplace for Beauty, Fashion & Lifestyle Services</p>
-        
-        <div class="buttons">
-            <a href="https://app.istylist.online/signup" class="btn primary">Get Started</a>
-            <a href="https://app.istylist.online/login" class="btn secondary">Explore</a>
-        </div>
+    </div>
 
-        <div class="scroll">Scroll to explore ↓</div>
+    <header class="hero" id="top">
+        <img src="assets/icon-logo.png" class="brand-icon" alt="iStylist logo" width="104" height="103"/>
+        <h1>Book <span>Beauty, Lifestyle &amp; Event</span> Services</h1>
+        <p class="tagline">Find trusted barbers, makeup artists, nail techs, DJs, photographers and content creators. Book in minutes and pay safely.</p>
+
+        <div class="buttons">
+            <a href="https://app.istylist.online/signup" class="btn primary">Get started free</a>
+            <a href="https://app.istylist.online" class="btn secondary">Browse providers</a>
+        </div>
+        <p class="soon"><strong>Android app coming soon.</strong> You can use iStylist in your phone's browser today.</p>
     </header>
 
-    <!-- INFO SECTIONS -->
-    <section>
-        <h2>Book Anywhere</h2>
-        <p>From Lagos to London to New York — connect with top stylists instantly.</p>
-        <div class="card">Beauty • Fashion • Lifestyle • Events</div>
-    </section>
+    <main>
+        <section class="reveal" aria-labelledby="what">
+            <div class="wrap">
+                <h2 id="what">Everything you need to look and feel your best</h2>
+                <p class="lead">One place to book the people who make your day, your look and your event.</p>
+                <div class="grid">
+                    <div class="card"><span class="emoji" aria-hidden="true">💇</span><h3>Beauty</h3><p>Hair, barbering, makeup, nails, lashes, skincare and more.</p></div>
+                    <div class="card"><span class="emoji" aria-hidden="true">✨</span><h3>Lifestyle</h3><p>Styling, wellness and personal services, at a salon or at your door.</p></div>
+                    <div class="card"><span class="emoji" aria-hidden="true">🎉</span><h3>Events</h3><p>DJs, MCs, decorators and photographers, plus event tickets with QR codes.</p></div>
+                    <div class="card"><span class="emoji" aria-hidden="true">📸</span><h3>Content creators</h3><p>Order photo, video and content packages with clear delivery dates.</p></div>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h2>Verified Professionals</h2>
-        <p>Every stylist is reviewed, rated, and trusted before joining the platform.</p>
-        <div class="card">Barbers • Makeup Artists • Nail Techs • DJs • Photographers</div>
-    </section>
+        <section id="how" class="reveal" aria-labelledby="how-title">
+            <div class="wrap">
+                <h2 id="how-title">How it works</h2>
+                <p class="lead">From search to done in three steps.</p>
+                <div class="grid steps">
+                    <div class="card"><h3>Choose</h3><p>Browse providers, check their services, prices, photos and reviews from real bookings.</p></div>
+                    <div class="card"><h3>Book and pay</h3><p>Pick a time, or a delivery date for creator projects. Your payment is held safely, not sent straight to the provider.</p></div>
+                    <div class="card"><h3>Confirm and review</h3><p>Once your service is done, confirm it and the provider is paid. Then leave a review.</p></div>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h2>Trusted Partners</h2>
-        <div>
-            <img src="assets/paystack.png" alt="Paystack">
-            <img src="assets/providus.png" class="partner-logo" alt="Stripe">
-        </div>
-    </section>
+        <section class="reveal" aria-labelledby="why">
+            <div class="wrap">
+                <h2 id="why">Built for trust</h2>
+                <p class="lead">Simple protections so you can book with confidence.</p>
+                <div class="grid">
+                    <div class="card"><h3>Safe payments</h3><p>Money is held until your service is confirmed. Pay securely by card or bank transfer.</p></div>
+                    <div class="card"><h3>Verified badges</h3><p>Providers can complete ID verification and earn a Verified badge on their profile.</p></div>
+                    <div class="card"><h3>Home or in-studio</h3><p>Many providers travel to you. See their location and service options before you book.</p></div>
+                    <div class="card"><h3>Group bookings</h3><p>Planning a wedding party or a girls' day? Book for everyone in one go.</p></div>
+                </div>
+            </div>
+        </section>
 
-    <!-- FAQ -->
+        <section id="providers" class="reveal" aria-labelledby="prov">
+            <div class="wrap">
+                <div class="provider-box">
+                    <h2 id="prov">Are you a stylist, artist or creator?</h2>
+                    <p>Set up your profile, list your services and get booked. Join as an individual, a business or a content creator. iStylist charges a 7% commission only when you get a booking.</p>
+                    <a href="https://app.istylist.online/signup" class="btn primary">Join as a provider</a>
+                </div>
+            </div>
+        </section>
 
-  <section>
+        <section class="reveal" aria-label="Payments">
+            <div class="wrap">
+                <p class="pay"><b>Secure payments</b> processed by Paystack and Flutterwave.</p>
+            </div>
+        </section>
 
-    <h2>
-      FAQ
-    </h2>
-
-    <div class="faq">
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>What services are available?</h4>
-        <p>
-          Barbers, Makeup Artists, Nail Techs, DJs, Photographers and more.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>How does booking work?</h4>
-        <p>
-          Select a service → choose stylist → book instantly.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>Can I book home services?</h4>
-        <p>
-          Yes, many stylists offer home and travel services.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>Are stylists verified?</h4>
-        <p>
-          Yes, all stylists are verified and reviewed.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>How do payments work?</h4>
-        <p>
-          Payments are securely processed via trusted providers.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>Can I cancel a booking?</h4>
-        <p>
-          Yes, based on stylist policy.
-        </p>
-      </div>
-
-      <div class="faq-item" onclick="toggle(this)">
-        <h4>Is iStylist global?</h4>
-        <p>
-          Yes, we are expanding worldwide.
-        </p>
-      </div>
-    </div>
-    </section>
+        <section id="faq" class="reveal" aria-labelledby="faq-title">
+            <div class="wrap">
+                <h2 id="faq-title">Questions, answered</h2>
+                <div class="faq">
+                    <details>
+                        <summary>What services are available?</summary>
+                        <p>Barbers, hairstylists, makeup artists, nail techs, DJs, photographers, content creators and more. The list grows as new providers join.</p>
+                    </details>
+                    <details>
+                        <summary>How does booking work?</summary>
+                        <p>Choose a provider and a service, pick a time, and pay. The provider then accepts your request. If they do not respond in time, the request is cancelled automatically.</p>
+                    </details>
+                    <details>
+                        <summary>Can I book a home service?</summary>
+                        <p>Yes. Many providers offer home and travel services. You will see the options on their profile.</p>
+                    </details>
+                    <details>
+                        <summary>Are providers verified?</summary>
+                        <p>Providers can complete ID verification and earn a Verified badge. Ratings and reviews on every profile come from real completed bookings, so you can judge for yourself.</p>
+                    </details>
+                    <details>
+                        <summary>How do payments work?</summary>
+                        <p>You pay when you book. The money is held safely and released to the provider after you confirm the service was completed. If you do not respond within 24 hours of the session ending, it is completed automatically.</p>
+                    </details>
+                    <details>
+                        <summary>Can I cancel a booking?</summary>
+                        <p>Before the provider accepts, you can cancel for free. After that, cancellation is free until 45 minutes before your appointment. Later cancellations may carry a fee that goes to the provider. See our Terms for the full policy.</p>
+                    </details>
+                    <details>
+                        <summary>Where is iStylist available?</summary>
+                        <p>We are starting in Nigeria and growing city by city. Providers can list their location, and you can search near you.</p>
+                    </details>
+                    <details>
+                        <summary>How do I get help?</summary>
+                        <p>Email <a href="mailto:support@istylist.online">support@istylist.online</a> and our team will get back to you.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
-        © 2026 iStylist. All rights reserved.
+        <div class="wrap">
+            <nav aria-label="Footer">
+                <a href="https://app.istylist.online/privacy">Privacy Policy</a>
+                <a href="https://app.istylist.online/terms">Terms of Service</a>
+                <a href="mailto:support@istylist.online">support@istylist.online</a>
+                <a href="https://app.istylist.online/login">Sign in</a>
+            </nav>
+            <p>&copy; 2026 iStylist. All rights reserved.</p>
+        </div>
     </footer>
 </div>
 
 <script>
-    /* SECTION REVEAL LOGIC */
-    const observerOptions = {
-        threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll("section").forEach(sec => observer.observe(sec));
-
-    /* FAQ TOGGLE */
-    function toggle(el) {
-        el.classList.toggle("active");
-    }
-
-    /* SPARKLE GENERATOR */
-    function createSpark() {
-        const container = document.querySelector(".spark-container");
-        if(!container) return;
-
-        const spark = document.createElement("div");
-        spark.classList.add("spark");
-        spark.style.setProperty("--x", (Math.random() * 40 - 20) + "px");
-        spark.style.left = Math.random() * 20 + "px";
-        spark.style.background = Math.random() > 0.5 ? "#ff4fd8" : "#00e5ff";
-
-        container.appendChild(spark);
-        setTimeout(() => spark.remove(), 2000);
-    }
-
-    setInterval(createSpark, 250);
+    /* Reveal sections as they scroll into view (content stays visible if this script does not run) */
+    (function () {
+        var items = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+            items.forEach(function (el) { el.classList.add("show"); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+    })();
 </script>
 
 </body>
