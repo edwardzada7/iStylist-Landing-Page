@@ -42,13 +42,25 @@
 
         :focus-visible{ outline:3px solid var(--cyan); outline-offset:3px; border-radius:6px; }
 
-        /* Background: light, self-hosted (no photo downloads) */
+        /* Background: crossfading city photos with a slow zoom, over a gradient base */
         .bg{
-            position:fixed; inset:0; z-index:0;
+            position:fixed; inset:0; z-index:0; overflow:hidden;
+            background:linear-gradient(to top,#05060a,#0a0e1a);
+        }
+        .bg .slide{
+            position:absolute; inset:0;
+            background-size:cover; background-position:center;
+            opacity:0; transition:opacity 2s ease-in-out;
+            filter:brightness(0.55) contrast(1.15);
+            will-change:opacity, transform;
+        }
+        .bg .slide.on{ opacity:0.5; animation:moveCity 18s ease-in-out infinite; }
+        @keyframes moveCity{ 0%,100%{ transform:scale(1.05) translateY(0); } 50%{ transform:scale(1.12) translateY(-12px); } }
+        .bg::after{
+            content:""; position:absolute; inset:0;
             background:
-                radial-gradient(circle at 15% 20%, rgba(255,79,216,0.22), transparent 42%),
-                radial-gradient(circle at 85% 75%, rgba(0,229,255,0.16), transparent 45%),
-                linear-gradient(to top,#05060a,#0a0e1a);
+                radial-gradient(circle at 15% 20%, rgba(255,79,216,0.2), transparent 42%),
+                radial-gradient(circle at 85% 75%, rgba(0,229,255,0.15), transparent 45%);
         }
         .orb{ position:fixed; border-radius:50%; filter:blur(80px); z-index:0; opacity:0.22; animation:floatOrb 14s ease-in-out infinite; }
         .orb1{ width:300px; height:300px; background:var(--pink); top:-100px; left:-100px; }
@@ -149,7 +161,7 @@
 
 <body>
 
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" id="bg" aria-hidden="true"><div class="slide"></div><div class="slide"></div></div>
 <div class="orb orb1" aria-hidden="true"></div>
 <div class="orb orb2" aria-hidden="true"></div>
 
@@ -302,6 +314,52 @@
             });
         }, { threshold: 0.12 });
         items.forEach(function (el) { io.observe(el); });
+    })();
+</script>
+
+<script>
+    /* BACKGROUND SLIDESHOW
+       Put your own photos in assets/bg/ and list them first below. Missing files are skipped automatically. */
+    (function () {
+        var PHOTOS = [
+            "assets/bg/lagos.jpg",
+            "assets/bg/abuja.jpg",
+            "assets/bg/enugu.jpg",
+            "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=70",
+            "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=70",
+            "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1600&q=70",
+            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1600&q=70"
+        ];
+        var SECONDS = 7;
+        var layers = document.querySelectorAll("#bg .slide");
+        if (!layers.length) return;
+        var ready = [], idx = 0, front = 0, started = false;
+
+        function show() {
+            var next = layers[1 - front], prev = layers[front];
+            next.style.backgroundImage = 'url("' + ready[idx] + '")';
+            next.classList.add("on");
+            prev.classList.remove("on");
+            front = 1 - front;
+            idx = (idx + 1) % ready.length;
+        }
+        function start() {
+            if (started) return;
+            started = true;
+            show();
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                setInterval(function () { if (ready.length > 1) show(); }, SECONDS * 1000);
+            }
+        }
+        /* Load one at a time so the first photo appears fast and slow phones are not flooded */
+        function load(i) {
+            if (i >= PHOTOS.length) return;
+            var img = new Image();
+            img.onload = function () { ready.push(PHOTOS[i]); start(); load(i + 1); };
+            img.onerror = function () { load(i + 1); };
+            img.src = PHOTOS[i];
+        }
+        load(0);
     })();
 </script>
 
