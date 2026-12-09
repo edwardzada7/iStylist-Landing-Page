@@ -3,9 +3,9 @@
   "slides": [
     { "src": "assets/bg/lagos-waterfront.jpg", "place": "Lagos" },
     { "src": "assets/bg/abuja-gate.jpg", "place": "Abuja", "position": "center 70%" },
-    { "src": "assets/bg/enugu-keke.jpg", "place": "Enugu", "position": "center 55%" },
+    { "src": "assets/bg/enugu-airport-roundabout.jpg", "place": "Enugu" },
     { "src": "assets/bg/lagos-danfo.jpg", "place": "Lagos" },
-    { "src": "assets/bg/enugu-market.jpg", "place": "Enugu", "position": "center 40%" },
+    { "src": "assets/bg/abuja-zuma.jpg", "place": "Abuja", "position": "center 50%" },
     { "src": "assets/bg/lagos-overpass.jpg", "place": "Lagos", "position": "center 60%" },
     { "src": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=70" },
     { "src": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=70" },
