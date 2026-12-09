@@ -55,6 +55,8 @@
             will-change:opacity, transform;
         }
         .bg .slide.on{ opacity:0.5; animation:moveCity 18s ease-in-out infinite; }
+        .bg .slide video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
+        .bg .slide.vid video{ display:block; }
         @keyframes moveCity{ 0%,100%{ transform:scale(1.05) translateY(0); } 50%{ transform:scale(1.12) translateY(-12px); } }
         .bg::after{
             content:""; position:absolute; inset:0;
@@ -164,7 +166,7 @@
 
 <body>
 
-<div class="bg" id="bg" aria-hidden="true"><div class="slide"></div><div class="slide"></div></div>
+<div class="bg" id="bg" aria-hidden="true"><div class="slide"><video muted loop playsinline preload="none"></video></div><div class="slide"><video muted loop playsinline preload="none"></video></div></div>
 <a id="sponsor-tag" class="sponsor" hidden></a>
 <div class="orb orb1" aria-hidden="true"></div>
 <div class="orb orb2" aria-hidden="true"></div>
@@ -350,13 +352,22 @@
             if (adReady.length && shownCount % 3 === 0) return adReady[adIdx++ % adReady.length];
             return ready[idx++ % ready.length];
         }
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            (navigator.connection && navigator.connection.saveData);
         function show() {
             var s = pick();
             var next = layers[1 - front], prev = layers[front];
+            var nv = next.querySelector("video"), pv = prev.querySelector("video");
             next.style.backgroundImage = 'url("' + s.src + '")';
             next.style.backgroundPosition = s.position || "center";
+            if (s.video && nv && !calm) {
+                nv.muted = true; nv.poster = s.src; nv.src = s.video;
+                next.classList.add("vid");
+                var pr = nv.play(); if (pr && pr.catch) pr.catch(function () { next.classList.remove("vid"); });
+            } else { next.classList.remove("vid"); }
             next.classList.add("on");
             prev.classList.remove("on");
+            if (pv) setTimeout(function () { try { pv.pause(); } catch (e) {} if (!prev.classList.contains("on")) { prev.classList.remove("vid"); pv.removeAttribute("src"); pv.load(); } }, 2300);
             front = 1 - front;
             if (tag) {
                 if (s.sponsor) {
@@ -369,13 +380,16 @@
             if (s.adId) {
                 try { fetch(API + "/ads/" + s.adId + "/view", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placement: "landing" }) }); } catch (e) {}
             }
+            return s;
         }
         function start() {
             if (started) return;
             started = true;
-            show();
+            var s = show();
             if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                setInterval(function () { if (ready.length > 1) show(); }, seconds * 1000);
+                (function tick(cur) {
+                    setTimeout(function () { tick(ready.length > 1 ? show() : cur); }, ((cur && cur.seconds) || seconds) * 1000);
+                })(s);
             }
         }
         /* Load one at a time so the first photo appears fast and slow phones are not flooded */
@@ -403,10 +417,25 @@
             load((cfg.slides || []).filter(live), 0);
             loadAds();
         }
-        fetch("backgrounds.json", { cache: "no-cache" })
-            .then(function (r) { return r.ok ? r.json() : FALLBACK; })
-            .catch(function () { return FALLBACK; })
-            .then(go);
+        function fromFile() {
+            return fetch("backgrounds.json", { cache: "no-cache" })
+                .then(function (r) { return r.ok ? r.json() : FALLBACK; })
+                .catch(function () { return FALLBACK; });
+        }
+        /* The admin page controls the backgrounds. If it has none (or cannot be reached), the file below is used. */
+        fetch(API + "/backgrounds?placement=landing")
+            .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+            .then(function (d) {
+                var items = (d && d.items) || [];
+                if (!items.length) return fromFile().then(go);
+                go({
+                    seconds: 7,
+                    slides: items.map(function (b) {
+                        return { src: b.kind === "video" ? b.poster_url : b.url, video: b.kind === "video" ? b.url : null, place: b.place_name, seconds: b.seconds };
+                    })
+                });
+            })
+            .catch(function () { fromFile().then(go); });
     })();
 </script>
 
